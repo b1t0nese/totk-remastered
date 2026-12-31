@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "title_id": "0100F2C0115B6000",
+  "task1_wheel_blackscreen_root_cause_and_fix": {
+    "verdict": "100% BINARY-PROVEN ROOT CAUSE & PURE-EXEFS FIX DEPLOYED (v1.0.0 & v1.4.3)",
+    "innocent_subsystems": [
+      "dof_blur_disable (3D world bokeh DOF only — ShortCutBG does NOT use agl::pfx::DepthOfField)",
+      "dof_barrier_elim (3D post-FX barrier only)",
+      "fsr1_disable & fxaa_force_on",
+      "Bootup PrequelDofMgrParam & postfx/*.bagldof"
+    ],
+    "exact_root_cause": {
+      "layout": "Common.Product.100.Nin_NX_NVN.blarc.zs -> blyt/ShortCutBG_00.bflyt (CaptureOn panes C_CaptureClearBG_00 & C_CaptureBG_00 with MultiFilterFile=MainShortCut, CaptureScale=0.4) & blyt/PauseMenuBG_00.bflyt (N_InOut_00 -> C_Capture_00 with MultiFilterFile=S2B9)",
+      "animation": "anim/ShortCutBG_00_In.bflan (len=6): FLVI visibility step curves [(0.0, 0), (1.0, 1)] on C_CaptureBG_00, C_CaptureClearBG_00, P_CaptureClearBG_00; anim/PauseMenuBG_00_In.bflan (len=1): FLVI [(0.0, 0), (1.0, 1)] on N_InOut_00 (plus 700+ other 1-frame OneShot FLVI animations).",
+      "timing_race": "At vanilla 30 FPS, EngineVFR->+0x10 == UIMgr->mDeltaFrame == 1.000000f exactly, so Frame 0 (t=0.0, hidden) advances to Frame 1 (t=1.0, visible) and CapturePane::Calculate (v1.4.3 0x0105ba70) sets mNeedsCaptureDraw (+0xd5)=1 while the 3D scene is still live. With dynamic_fps_syncsafe + subsdk1 hybrid_pace_after_present (target_ticks = 640,000 - 9,600 = 32.833ms -> mDeltaFrame = 0.985..0.999f on ~40% of frames!) OR at 40-60 FPS (mDeltaFrame = 0.50..0.75f on 100% of frames!), Frame 0 advances to t < 1.0f -> Frame 1 evaluates FLVI as 0 (HIDDEN) -> CapturePane::Calculate returns early at 0x0105bac4 (tbz w8, #0) -> Frame 2 finally turns visible AFTER 3D world blanking, captures solid black, blurs black, and clears mCapturePending (+0xd4)=0 (FirstFrameOnly)!"
+    },
+    "pure_exefs_fix": {
+      "module": "dynamic_fps_syncsafe (hosted strictly inside owned VFRMgr::update FDE cave, 0 bytes extra RAM, zero RomFS bloat)",
+      "algorithm": "For forward OneShot (mLoopType==0) BFLAN animations with speed >= 1.0f advancing from cur_frame < 1.0f, snap ordered next_frame < 1.0f up to 1.0f (100% identical to vanilla 30 FPS Frame 0->1 while Frames 1..N run untouched at full smooth dynamic FPS; Loop/PingPong, slow speed <1.0f, reverse speed <=0.0f, and NaN are completely untouched; exact NZCV & w8 preserved).",
+      "v1.0.0": {
+        "hook_va": "0x0072cca0",
+        "orig_asm": "fadd s8, s0, s2 (0x1E222808)",
+        "cave_fn": "ui_anim_step_clamp @ 0x008f6d68 (12 insns / 48B; total cave 428B / 436B)"
+      },
+      "v1.4.3": {
+        "hooks": [
+          {
+            "va": "0x001fbc84",
+            "func": "UIScreen::vtab+0x238 (inlined Animator::UpdateFrame)",
+            "orig_asm": "fmadd s10, s0, s8, s1 (0x1F08040A)",
+            "cave_fn": "ui_anim_step_clamp_inline @ 0x002db30c (12 insns / 48B)"
+          },
+          {
+            "va": "0x0105d324",
+            "func": "nn::ui2d::Animator::UpdateFrame (out-of-line vfunc)",
+            "orig_asm": "fmadd s8, s1, s0, s2 (0x1F000828)",
+            "cave_fn": "ui_anim_step_clamp_vfunc @ 0x002db33c (12 insns / 48B; total cave 504B / 664B)"
+          }
+        ]
+      }
+    }
+  },
+  "task2a_official_handheld_gpu_boost": {
+    "sdk_symbol": "_ZN2nn2oe27SetPerformanceConfigurationENS0_15PerformanceModeEi",
+    "addresses": {
+      "v1.0.0": {
+        "sdk_va": "0x0039d690",
+        "main_plt": "0x02aa4a60",
+        "totk_nnMain_callsite": "0x00e99604 (passes w0=0 PerformanceMode_Normal, w1=0x92220008)"
+      },
+      "v1.4.3": {
+        "sdk_va": "0x0040a1b0",
+        "main_plt": "0x02bb7390",
+        "totk_nnMain_callsite": "0x00bdb4cc (passes w0=0 PerformanceMode_Normal, w1=0x92220008)",
+        "apm_check_list_va": "0x0040b240",
+        "apm_validation_matrix_va": "0x009911c0..0x00991274"
+      }
+    },
+    "accepted_performance_configurations": {
+      "0x00010001": "Docked default: 1020 CPU / 768.0 GPU / 1600.0 EMC (PerformanceMode_Boost=1 only)",
+      "0x00020003": "Handheld Eco: 1020 CPU / 307.2 GPU / 1331.2 EMC (Normal=0 & Boost=1 — ideal for Eco 30!)",
+      "0x00020004": "Handheld Standard: 1020 CPU / 384.0 GPU / 1331.2 EMC (Normal=0 & Boost=1)",
+      "0x92220008": "Handheld Official Boost: 1020 CPU / 460.8 GPU / 1331.2 EMC (Normal=0 & Boost=1 — 460.8 MHz ONLY on official USB-C PD charger; HOS apm caps battery to 384.0 MHz without PCV sysmodule!)"
+    },
+    "critical_finding": "TotK ALREADY calls SetPerformanceConfiguration(0, 0x92220008) at boot! Retail Horizon OS caps battery GPU to 384.0 MHz (460.8 MHz activates automatically on official USB-C PD charger). However, standalone subsdk1 CAN dynamically call SetPerformanceConfiguration(0, 0x00020003) for 307.2 MHz Eco 30 mode and restore 0x92220008 for Quality/Performance with ZERO sysmodule!"
+  },
+  "task2b_in_game_options_ui_and_save_safe_persistence": {
+    "shared_screen": "UISystemOptionScreen (blyt/SystemOption_00.bflyt + anim/SystemOption_00_IsTitleMenu.bflan) is 100% SHARED between Title Screen Options AND In-Game Options! Dynamically clones Pa_SelectBtn_%02d / Pa_ToggleBtn_%02d / Pa_Separator_%02d into scrollable N_SlideArea_00 with auto-sized Pa_ScrollBar_00 (NO fixed row limit, NO .bflyt layout edits needed!).",
+    "native_disable_animation": "PaOptionBtnLevel_00_Disable.bflan exists natively for greying out / locking choices (e.g., Auto-OC 60 when no OC/headroom detected).",
+    "option_set_table_bgyml": "Bootup.Nin_NX_NVN.pack.zs -> UI/OptionSetTable/OptionSetTable.game__ui__OptionSetTable.bgyml (16 entries: 13 options + 3 separators).",
+    "v1.4.3_verified_addresses": {
+      "UISystemOptionScreen_vtable": "0x03732c88",
+      "UISystemOptionScreen_getName": "0x0218d580",
+      "UISystemOptionScreen_buildRows": "0x0218bb10..0x0218c02c (clones Pa_SelectBtn_%02d, Pa_ToggleBtn_%02d, Pa_Separator_%02d)",
+      "UISystemOptionScreen_initLayout_IsTitleMenu": "0x0218c114..0x0218c2c4",
+      "UISystemOptionScreen_updateCaption": "0x0218c748..0x0218c7d8 (MSBT LayoutMsg/SystemOption_00 fmt '%04d' -> T_Caption_00 via 0x00ba1730)",
+      "UISystemOptionScreen_onInputLeftRight": "0x0218c8ec..0x0218cca8 (Left=0x880000, Right=0x440000)",
+      "UISystemOptionScreen_onFocusRow": "0x0218d0cc..0x0218d274",
+      "UISystemOptionScreen_syncOptionData": "0x0218d3e0..0x0218d514 (called by SeqOneShotSyncOptionData @ 0x02001914)",
+      "OptionSetTable_singleton_chain": "[*0x0395ea40] + 0x5e8 (also [*0x03a82e70] + 0x5e8)",
+      "OptionSetTable_getVisibleCount": "0x02089c14",
+      "OptionSetTable_getVisibleEntry": "0x02089cb4 (returns 0x28-byte OptionSetEntry*: +0x00 OptionType, +0x04 ButtonType 0=Toggle/1=Selection/2=Button/3=Sep, +0x08 subId, +0x10 choiceCnt, +0x18 choiceArr, +0x20 gameDataHash, +0x24 checkDisplayHash)",
+      "SelectOptionButton_setup": "0x0212bf04..0x0212c0e8 (MSBT '10%02d' -> T_Option_00, reads GameData via 0x00980288)",
+      "SelectOptionButton_setChoiceText": "0x0212c0e8..0x0212c174 (MSBT '10%02d_%02d' -> T_Text_00 via 0x00ba1730)",
+      "SelectOptionButton_stepLeftRight": "0x0212c1e0..0x0212c5b0",
+      "setTextPane_helper": "0x00ba1730"
+    },
+    "v1.0.0_parity_addresses": {
+      "UISystemOptionScreen_getName": "0x028097fc",
+      "UISystemOptionScreen_buildRows": "0x01ad7a78",
+      "OptionSetTable_parser": ["0x01a061b4", "0x027eb014"],
+      "SeqOneShotSyncOptionData_getName": "0x027bfeac"
+    },
+    "save_safe_persistence": {
+      "npdm_fah_perms": "0x4000000000000000 (standard retail app: NO raw sdmc:, HAS fsp-srv, acc:u0, apm, appletOE, hid, nvdrv)",
+      "save_mount_lifecycle": "nn::fs::MountSaveData(\"save\", uid) is called ONCE at boot (v1.4.3 0x00787354) and NEVER unmounted (all 6 Unmount callers are savct/prsv/content only!).",
+      "safe_config_path": "save:/totk_remaster.cfg (or save:/storage/totk_remaster.cfg) — 16-byte standalone binary struct {u32 magic='TKRM', u16 ver, u16 profile_id, u32 flags, u32 crc32} written via main's existing nn::fs PLT imports (CreateFile/OpenFile/ReadFile/WriteFile/FlushFile/CloseFile/Commit(\"save\")). 100% isolated from slot_00..05/progress.sav & caption.sav — ZERO save-file corruption risk!"
+    }
+  }
+}

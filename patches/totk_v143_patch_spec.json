@@ -1,0 +1,275 @@
+{
+  "title": "The Legend of Zelda: Tears of the Kingdom \u2014 Switch Remastered",
+  "version": "3.0.0",
+  "game_version": "1.4.3",
+  "title_id": "0100F2C0115B6000",
+  "build_id": "277178B7DBA1B6D4949A84778D4ABC58B31B34F5",
+  "ips32_sha256": "edf287d96c1807a1eafc755c7215124c43af341058466c876a731c930550a2e6",
+  "hunk_count": 44,
+  "hunks": [
+    {
+      "ips32_offset": "0x000D82B4",
+      "va": "0x000D81B4",
+      "size": 4,
+      "patch_hex": "1f2003d5"
+    },
+    {
+      "ips32_offset": "0x0011D638",
+      "va": "0x0011D538",
+      "size": 4,
+      "patch_hex": "7f050014"
+    },
+    {
+      "ips32_offset": "0x001C9634",
+      "va": "0x001C9534",
+      "size": 4,
+      "patch_hex": "0010241e"
+    },
+    {
+      "ips32_offset": "0x001FBD84",
+      "va": "0x001FBC84",
+      "size": 4,
+      "patch_hex": "a27d0394"
+    },
+    {
+      "ips32_offset": "0x002DAB54",
+      "va": "0x002DAA54",
+      "size": 12,
+      "patch_hex": "616e40f9020200941f2003d5"
+    },
+    {
+      "ips32_offset": "0x002DAB6C",
+      "va": "0x002DAA6C",
+      "size": 8,
+      "patch_hex": "1f2003d51f2003d5"
+    },
+    {
+      "ips32_offset": "0x002DB274",
+      "va": "0x002DB174",
+      "size": 504,
+      "patch_hex": "fd7bbea9fd030091f35301a9f40300aaf30301aa824240b9490080525f0400714200891a89624139a90300356a8e40f95f0100f14d030054682652a91f0109eb08c1899a5f040071010100540a0096528a00a0721f010aeb2d020054420080529f4a00b90e0000140a4083528a00a0721f010aeb6b0000549f4a00b9080000148b4a40b96b0500117f2100716b000054220080520b0080528b4a00b9824200b988078052c90380525f0400710801891a885200b9885600b9628a00b968aa40f902a10239003940f9c00000b4e103022a88b401f008e942f9080140f900013fd6f35341a9fd7bc2a8c0035fd602409c528200a0723f0002eb41b0819a03c09452c301a0723f0003eb61c0819a2000229e020088528213a9724100271e0018211ec0035fd6fd7bbea9fd030091e00701a97b70a394098098522901a07288f642b91f050031600100548a1e40b90c6040118b010a6b0c808952ac03a0727f010c6bc90000546c01090b9f01096b030100540a00090b020000144a01090b8a1e00b9e00741a9fd7bc2a809a2a11400008052fd7bc2a8c0035fd60a04081f03102e1e0020231eeb000054085b4039a80000352020231e650000544021231e6a4c2a1e0820201ec0035fd62808001f03102e1e2020231eeb000054695a4139a90000354020231e650000540021231e684c281e2820201ec0035fd6"
+    },
+    {
+      "ips32_offset": "0x003E572C",
+      "va": "0x003E562C",
+      "size": 4,
+      "patch_hex": "c16e40f9"
+    },
+    {
+      "ips32_offset": "0x003E5734",
+      "va": "0x003E5634",
+      "size": 12,
+      "patch_hex": "0bd7fb971f2003d51f2003d5"
+    },
+    {
+      "ips32_offset": "0x003E574C",
+      "va": "0x003E564C",
+      "size": 4,
+      "patch_hex": "1f2003d5"
+    },
+    {
+      "ips32_offset": "0x00581B28",
+      "va": "0x00581A28",
+      "size": 4,
+      "patch_hex": "3c000014"
+    },
+    {
+      "ips32_offset": "0x00582028",
+      "va": "0x00581F28",
+      "size": 8,
+      "patch_hex": "3fd106391f2003d5"
+    },
+    {
+      "ips32_offset": "0x00582330",
+      "va": "0x00582230",
+      "size": 4,
+      "patch_hex": "88008052"
+    },
+    {
+      "ips32_offset": "0x005844DC",
+      "va": "0x005843DC",
+      "size": 4,
+      "patch_hex": "07029514"
+    },
+    {
+      "ips32_offset": "0x00585D1C",
+      "va": "0x00585C1C",
+      "size": 4,
+      "patch_hex": "88008052"
+    },
+    {
+      "ips32_offset": "0x00586A3C",
+      "va": "0x0058693C",
+      "size": 4,
+      "patch_hex": "29008052"
+    },
+    {
+      "ips32_offset": "0x00586A50",
+      "va": "0x00586950",
+      "size": 4,
+      "patch_hex": "e9031f2a"
+    },
+    {
+      "ips32_offset": "0x00586B74",
+      "va": "0x00586A74",
+      "size": 4,
+      "patch_hex": "f0031f2a"
+    },
+    {
+      "ips32_offset": "0x00586B84",
+      "va": "0x00586A84",
+      "size": 4,
+      "patch_hex": "2f008052"
+    },
+    {
+      "ips32_offset": "0x00B72068",
+      "va": "0x00B71F68",
+      "size": 4,
+      "patch_hex": "1fd10639"
+    },
+    {
+      "ips32_offset": "0x00B72090",
+      "va": "0x00B71F90",
+      "size": 4,
+      "patch_hex": "3fa515f9"
+    },
+    {
+      "ips32_offset": "0x00B720A4",
+      "va": "0x00B71FA4",
+      "size": 4,
+      "patch_hex": "3f6928b9"
+    },
+    {
+      "ips32_offset": "0x00B7460C",
+      "va": "0x00B7450C",
+      "size": 4,
+      "patch_hex": "0a608052"
+    },
+    {
+      "ips32_offset": "0x00B74610",
+      "va": "0x00B74510",
+      "size": 4,
+      "patch_hex": "0a60a072"
+    },
+    {
+      "ips32_offset": "0x00B74648",
+      "va": "0x00B74548",
+      "size": 4,
+      "patch_hex": "0a68a0f2"
+    },
+    {
+      "ips32_offset": "0x00B74660",
+      "va": "0x00B74560",
+      "size": 4,
+      "patch_hex": "0ab0e0f2"
+    },
+    {
+      "ips32_offset": "0x00BDB660",
+      "va": "0x00BDB560",
+      "size": 4,
+      "patch_hex": "280080d2"
+    },
+    {
+      "ips32_offset": "0x00BDC038",
+      "va": "0x00BDBF38",
+      "size": 8,
+      "patch_hex": "280080d24800c0f2"
+    },
+    {
+      "ips32_offset": "0x00BE1CC8",
+      "va": "0x00BE1BC8",
+      "size": 4,
+      "patch_hex": "68008052"
+    },
+    {
+      "ips32_offset": "0x0105D424",
+      "va": "0x0105D324",
+      "size": 4,
+      "patch_hex": "06f8c997"
+    },
+    {
+      "ips32_offset": "0x010B6A68",
+      "va": "0x010B6968",
+      "size": 4,
+      "patch_hex": "1f2003d5"
+    },
+    {
+      "ips32_offset": "0x010B6A7C",
+      "va": "0x010B697C",
+      "size": 4,
+      "patch_hex": "0010241e"
+    },
+    {
+      "ips32_offset": "0x02089D98",
+      "va": "0x02089C98",
+      "size": 4,
+      "patch_hex": "8ceb2814"
+    },
+    {
+      "ips32_offset": "0x02089DB4",
+      "va": "0x02089CB4",
+      "size": 4,
+      "patch_hex": "8deb2814"
+    },
+    {
+      "ips32_offset": "0x02089E90",
+      "va": "0x02089D90",
+      "size": 4,
+      "patch_hex": "65eb2814"
+    },
+    {
+      "ips32_offset": "0x0212C004",
+      "va": "0x0212BF04",
+      "size": 4,
+      "patch_hex": "17632614"
+    },
+    {
+      "ips32_offset": "0x0212C32C",
+      "va": "0x0212C22C",
+      "size": 4,
+      "patch_hex": "59622614"
+    },
+    {
+      "ips32_offset": "0x0212C4E0",
+      "va": "0x0212C3E0",
+      "size": 4,
+      "patch_hex": "c3622614"
+    },
+    {
+      "ips32_offset": "0x0218C848",
+      "va": "0x0218C748",
+      "size": 4,
+      "patch_hex": "f5e12414"
+    },
+    {
+      "ips32_offset": "0x02AC4BC0",
+      "va": "0x02AC4AC0",
+      "size": 140,
+      "patch_hex": "e0031f2ac0035fd6e003132ad08000d010ea47f9900000b4100640f9500000b400023fd66e14d717d08000d010ea47f9300100b4100a40f9f00000b4fd7bbea9e00701a900023fd6a00000b5e00741a9fd7bc2a8fd7bbaa96814d717fd7bc2a8c0035fd63f8c0171e3000054d08000d010ea47f9900000b4100e40f9500000b400021fd6090040b99314d717"
+    },
+    {
+      "ips32_offset": "0x02AC4C58",
+      "va": "0x02AC4B58",
+      "size": 112,
+      "patch_hex": "e0031f2ac0035fd6410100b4310040b93f8e0171e3000054d08000d010ea47f9900000b4101240f9500000b400021fd6ff8302d1df9cd917714a40b93f8e017143010054d08000d010ea47f9f00000b4101640f9b00000b4e00313aa0100801200023fd6969dd917e87d00d09b9dd917"
+    },
+    {
+      "ips32_offset": "0x02AC4CF0",
+      "va": "0x02AC4BF0",
+      "size": 44,
+      "patch_hex": "e0031f2ac0035fd6d08000d010da4fb9b000003410008012703601b917f0a7520aff6a17281141b9f2fd6a17"
+    },
+    {
+      "ips32_offset": "0x02AC4FE4",
+      "va": "0x02AC4EE4",
+      "size": 96,
+      "patch_hex": "e0031f2ac0035fd6400100b4114840b93f8e0171e3000054d08000d010ea47f9900000b4101640f9500000b400021fd6ff4301d1339dd9173f8c0171e3000054d08000d010ea47f9900000b4101a40f9500000b400021fd6ffc301d1031edb17"
+    },
+    {
+      "ips32_offset": "0x02B437BC",
+      "va": "0x02B436BC",
+      "size": 4,
+      "patch_hex": "f75e5e97"
+    }
+  ]
+}
