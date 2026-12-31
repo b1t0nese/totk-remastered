@@ -6,7 +6,8 @@ subsdk_plugin/build/
 subsdk_plugin/out/
 subsdk_plugin/*.elf
 subsdk_plugin/*.nso
-subsdk_plugin/*.map
+subsdk_plugin/botw-engine-hook.map
+subsdk_plugin/totk-engine-hook.map
 patches/out/
 romfs/out/
 romfs/out_v143/

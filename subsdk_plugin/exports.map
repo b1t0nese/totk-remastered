@@ -1,0 +1,25 @@
+{
+    global:
+        nvnBootstrapLoader;
+        totk_hook_on_nvn_loaded;
+        g_totk_hook_shared;
+        strcmp;
+        strncmp;
+        _ZN2nn2oe15SetCpuBoostModeENS0_12CpuBoostModeE;
+        _ZN2nn2fs13MountSaveDataEPKcRKNS_7account3UidE;
+        _ZN2nn2fs7UnmountEPKc;
+        _ZN2nn5audio17SetFinalMixVolumeEPNS0_12FinalMixTypeEf;
+        _ZN2nn5audio15SetSubMixVolumeEPNS0_10SubMixTypeEf;
+        _ZN2nn5audio20SetSubMixDestinationEPNS0_19AudioRendererConfigEPNS0_10SubMixTypeES4_;
+        _ZN2nn5audio20SetSubMixDestinationEPNS0_19AudioRendererConfigEPNS0_10SubMixTypeEPNS0_12FinalMixTypeE;
+        _ZN2nn5audio26RequestUpdateAudioRendererENS0_19AudioRendererHandleEPKNS0_19AudioRendererConfigE;
+        totk_ui_get_profile;
+        totk_ui_set_profile;
+        totk_ui_get_audio_volume;
+        totk_ui_set_audio_volume;
+        totk_ui_is_oc_detected;
+        totk_ui_get_measured_cpu_mhz;
+        totk_ui_on_options_open;
+    local:
+        *;
+};
